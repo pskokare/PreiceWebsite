@@ -1,568 +1,639 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
-import { ArrowRight, Wrench, Cpu, Shield, Award, Users, Target, Zap, Factory, Globe, CheckCircle, Truck, Eye, Settings, Sparkles, TrendingUp, Clock, Star } from 'lucide-react'
-import AnimatedBackground from '../components/AnimatedBackground'
-import { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowRight, ChevronRight, ChevronLeft, CheckCircle } from 'lucide-react';
+import {
+  BuildOutlined,
+  SafetyCertificateOutlined,
+  VerifiedOutlined,
+  SmileOutlined,
+  ClockCircleOutlined,
+  TeamOutlined
+} from "@ant-design/icons";
 
-const HomePage = () => {
-  const { scrollYProgress } = useScroll()
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [isHovered, setIsHovered] = useState<number | null>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
+import { Link } from 'react-router-dom';
 
-  // Parallax effect for hero section
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 100])
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.8])
-  
-  // Spring animation for smooth mouse follow
-  const springConfig = { damping: 25, stiffness: 700 }
-  const mouseX = useSpring(mousePosition.x, springConfig)
-  const mouseY = useSpring(mousePosition.y, springConfig)
+// Animated Counter Component
+interface AnimatedCounterProps {
+  value: string;
+}
+
+const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value }) => {
+  const count = useSpring(0, { duration: 2 });
+  const displayValue = useTransform(count, (val) => Math.round(val));
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect()
-        setMousePosition({
-          x: e.clientX - rect.left - rect.width / 2,
-          y: e.clientY - rect.top - rect.height / 2
-        })
-      }
+    const numValue = parseInt(value.replace(/\D/g, ''));
+    count.set(numValue);
+  }, [value, count]);
+
+  return <motion.span>{displayValue}</motion.span>;
+};
+
+// Carousel images
+const carouselImages = [
+   {
+    src: '/images/corosol4.png',
+    title: 'We offer a wide range of foundry solutions.',
+    description: 'Precise understands and meets customer needs with precise.',
+    features: [
+      'Collaborative project development',
+      'Customized solutions for unique requirements',
+      'End-to-end project support'
+    ],
+    link: '/customer-approach',
+    pageTitle: 'Our Customer-Centric Approach',
+    pageContent: {
+      description: 'At the heart of our business is a deep commitment to understanding and exceeding customer expectations through personalized service and tailored solutions.',
+      details: [
+        'Dedicated account management',
+        'Customized project planning',
+        'Transparent communication',
+        'On-time delivery guarantee',
+        'Comprehensive after-sales support'
+      ],
+      image: '/images/customer-approach-detail.jpg'
     }
-    window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
-
-  const stats = [
-    { value: '12+', label: 'Years of Excellence', icon: <Award className="w-8 h-8" /> },
-    { value: '200+', label: 'Happy Clients', icon: <Users className="w-8 h-8" /> },
-    { value: '5000+', label: 'Products Delivered', icon: <Target className="w-8 h-8" /> },
-    { value: '24/7', label: 'Support Available', icon: <Zap className="w-8 h-8" /> },
-    { value: '15+', label: 'Countries Served', icon: <Globe className="w-8 h-8" /> },
-    { value: '50+', label: 'Expert Engineers', icon: <Factory className="w-8 h-8" /> }
-  ]
-
-  const capabilities = [
-    {
-      title: 'Precision Manufacturing',
-      description: 'State-of-the-art CNC machining with micron-level accuracy and ISO 9001:2015 certified processes',
-      icon: <Cpu className="w-12 h-12" />,
-      features: ['5-Axis CNC Machining', '±0.005mm Tolerance', 'Real-time Monitoring', 'Automated Quality Control']
-    },
-    {
-      title: 'Quality Assurance',
-      description: 'Comprehensive quality management system with CMM inspection and complete traceability',
-      icon: <Shield className="w-12 h-12" />,
-      features: ['CMM Inspection', 'Material Testing', 'Surface Analysis', 'Certification Services']
-    },
-    {
-      title: 'Custom Solutions',
-      description: 'Tailored engineering solutions designed to meet unique industrial requirements',
-      icon: <Wrench className="w-12 h-12" />,
-      features: ['Custom Design', 'Rapid Prototyping', 'Engineering Support', 'Technical Consultation']
-    },
-    {
-      title: 'Global Supply Chain',
-      description: 'Worldwide distribution network with efficient logistics and timely delivery',
-      icon: <Globe className="w-12 h-12" />,
-      features: ['Global Distribution', 'Express Shipping', 'Customs Clearance', 'Local Support']
+  },
+  {
+    src: '/images/corosol1.png',
+    title: 'A proud team of experienced engineers with an innovative approach.',
+    description: 'A proud team of experienced engineers with an innovative approach.',
+    features: [
+      'Qualified team of engineers and professionals',
+      'Ready to take on new industry challenges',
+      'Dedicated to excellence in every project'
+    ],
+    link: '/engineering-team',
+    pageTitle: 'Experienced Engineering Team',
+    pageContent: {
+      description: 'Our team of experienced engineers brings together decades of combined expertise in Precise engineering and manufacturing. We pride ourselves on delivering innovative solutions to complex engineering challenges.',
+      details: [
+        'Highly qualified engineers with specialized training',
+        'State-of-the-art technology and tools',
+        'Proven track record of successful projects',
+        'Continuous training and development programs',
+        'Customer-focused approach to every project'
+      ],
+      image: '/images/engineering-team-detail.jpg'
     }
-  ]
+  },
+  
+  {
+    src: '/images/corosol3.png',
+    title: 'Your partner in manufacturing of foundry tooling, dies and fixtures.',
+    description: 'Allied expertise in design, simulation and reverse engineering.',
+    features: [
+      'Established capabilities in technically critical projects',
+      'Simulation of castings and design optimization',
+      'Guaranteed reliable results'
+    ],
+    link: '/advanced-engineering',
+    pageTitle: 'Advanced Engineering Services',
+    pageContent: {
+      description: 'Leveraging cutting-edge technology and innovative approaches to solve complex engineering challenges and optimize product performance.',
+      details: [
+        '3D scanning and reverse engineering',
+        'Finite Element Analysis (FEA)',
+        'Computational Fluid Dynamics (CFD)',
+        'Design for Manufacturability (DFM)',
+        'Rapid prototyping and testing'
+      ],
+      image: '/images/advanced-engineering-detail.jpg'
+    }
+  },
+ 
+  {
+    src: '/images/corosol2.png',
+    title: 'Foundry Solutions',
+    description: 'We offer a wide range of foundry solutions.',
+    features: [
+      'Over 2 decades of experience in the field',
+      'High reputation in foundry tooling solutions',
+      'Proven track record of success'
+    ],
+    link: '/foundry-solutions',
+    pageTitle: 'Foundry Solutions',
+    pageContent: {
+      description: 'Comprehensive foundry solutions tailored to meet the most demanding manufacturing requirements. Our expertise spans across various industries and applications.',
+      details: [
+        'Custom tooling and pattern making',
+        'Precise casting solutions',
+        'Quality control and assurance',
+        'Rapid prototyping',
+        'Material expertise in various alloys'
+      ],
+      image: '/images/foundry-solutions-detail.jpg'
+    }
+  },
+];
 
-  const clients = [
-    { name: 'TechCorp Industries', logo: '/images/logo1.png' },
-    { name: 'AutoParts Ltd', logo: '/images/logo2.png' },
-    { name: 'AeroSpace Solutions', logo: '/images/logo3.jpeg' },
-    { name: 'Medical Devices Co', logo: '/images/logo4.png' },
-    { name: 'Heavy Machinery Inc', logo: '/images/logo5.png' },
-    { name: 'Precision Tools Ltd', logo: '/images/logo6.png' },
-    { name: 'Industrial Systems', logo: '/images/logo7.png' },
-    { name: 'Manufacturing Pro', logo: '/images/logo8.png' },
-    { name: 'Steel Works Corp', logo: '/images/logo9.png' },
-    { name: 'Engineering Plus', logo: '/images/logo10.png' },
-    { name: 'Global Tech Solutions', logo: '/images/logo11.png' },
-    { name: 'Metal Works International', logo: '/images/logo12.jpeg' },
-    { name: 'Advanced Manufacturing', logo: '/images/logo13.png' },
-    { name: 'Precision Engineering Co', logo: '/images/logo14.png' }
+// Company story data
+const companyStory = {
+  founded: '2012',
+  mission: 'To deliver precise-engineered solutions with the highest quality standards, pushing the boundaries of manufacturing excellence.',
+  vision: 'To be the global leader in Precise engineering, setting industry benchmarks for innovation and quality.',
+  values: [
+    'Excellence in Quality',
+    'Customer Focus',
+    'Innovation',
+    'Integrity',
+    'Sustainability'
   ]
+};
 
-  const companyStory = {
-    founded: '1998',
-    mission: 'To deliver precision engineering solutions that exceed customer expectations through innovation, quality, and reliability.',
-    vision: 'To become the global leader in precision manufacturing, setting industry standards for excellence and sustainability.',
-    values: [
-      'Quality First',
-      'Customer Centric',
-      'Innovation Driven',
-      'Sustainable Practices',
-      'Continuous Improvement'
-    ]
+// Stats data
+const stats = [
+  {
+    value: '20+',
+    label: 'Years of Experience',
+    iconComponent: <span className="text-blue-600 text-2xl">🏭</span>
+  },
+  {
+    value: '500+',
+    label: 'Projects Completed',
+    iconComponent: <span className="text-blue-600 text-2xl">✅</span>
+  },
+  {
+    value: '100+',
+    label: 'Satisfied Clients',
+    iconComponent: <span className="text-blue-600 text-2xl">👥</span>
+  },
+  {
+    value: '50+',
+    label: 'Expert Engineers',
+    iconComponent: <span className="text-blue-600 text-2xl">👨‍💼</span>
   }
+];
 
-  const whyChooseUs = [
-    {
-      icon: <Settings className="w-6 h-6" />,
-      title: 'Competitive Custom Pricing',
-      description: 'We provide factory-direct pricing and product customization to ensure cost-effectiveness for your business needs.'
-    },
-    {
-      icon: <Truck className="w-6 h-6" />,
-      title: 'Reliable On-time Delivery',
-      description: 'We are committed to punctual product delivery, helping you meet your deadlines and maintain production schedules.'
-    },
-    {
-      icon: <Shield className="w-6 h-6" />,
-      title: 'Advanced Testing',
-      description: 'We have invested significantly in advanced testing equipment to ensure the highest quality and reliability of our products.'
-    }
-  ]
+const HomePage = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
 
-  // Animated Counter Component
-  const AnimatedCounter = ({ value, duration = 2 }: { value: string; duration?: number }) => {
-    const [count, setCount] = useState(0)
-    const [isVisible, setIsVisible] = useState(false)
-    const targetValue = parseInt(value.replace(/\D/g, '')) || 0
-    const hasPlus = value.includes('+')
-    
-    useEffect(() => {
-      setIsVisible(true)
-    }, [])
-    
-    useEffect(() => {
-      if (!isVisible) return
-      
-      let startTime: number
-      let animationFrame: number
-      
-      const animate = (currentTime: number) => {
-        if (!startTime) startTime = currentTime
-        const progress = Math.min((currentTime - startTime) / (duration * 1000), 1)
-        
-        setCount(Math.floor(progress * targetValue))
-        
-        if (progress < 1) {
-          animationFrame = requestAnimationFrame(animate)
-        }
-      }
-      
-      animationFrame = requestAnimationFrame(animate)
-      
-      return () => cancelAnimationFrame(animationFrame)
-    }, [isVisible, targetValue, duration])
-    
-    return (
-      <span>
-        {count}{hasPlus ? '+' : ''}
-      </span>
-    )
-  }
+  // Auto-advance carousel
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) =>
+        prevIndex === carouselImages.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const nextImage = () => {
+    setCurrentImageIndex((prevIndex) =>
+      prevIndex === carouselImages.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prevIndex) =>
+      prevIndex === 0 ? carouselImages.length - 1 : prevIndex - 1
+    );
+  };
 
   return (
-    <div className="relative">
-      <AnimatedBackground />
+    <div className="bg-white">
       {/* Hero Section */}
-      <section className="pt-32 pb-16 md:pt-28 md:pb-28 px-4 relative min-h-[50vh] md:h-[60vh] lg:h-[95vh] flex items-start overflow-hidden -mt-20">
-        <div className="max-w-7xl mx-auto w-full px-4">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-start">
-            {/* Left Side - Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2 }}
-              className="relative z-20"
-            >
-
-        <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600/20 to-yellow-400/20 rounded-full mb-8 backdrop-blur-sm border border-white/10"
-              >
-                <Sparkles className="w-5 h-5 text-yellow-400" />
-                <span className="text-black font-medium">Industry Leaders Since 1998</span>
-              </motion.div>
-              
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, delay: 0.4 }}
-                className="text-2xl md:text-3xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-600 to-gray-900 bg-clip-text text-transparent leading-tight"
-              >
-                Precision <span className="text-red-600">Engineering</span> for
-                <br />Industrial Excellence
-              </motion.h1>
-              
-              <motion.p
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, delay: 0.6 }}
-                className="text-sm md:text-base lg:text-xl text-black mb-8 leading-relaxed"
-              >
-                Leading manufacturer of precision tools and industrial solutions since 1998.
-                We combine cutting-edge technology with 25+ years of expertise to deliver
-                uncompromising quality and innovation.
-              </motion.p>
-              
+      <section 
+        className="relative min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+        style={{
+          backgroundImage: "url('/images/ourstory.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          position: 'relative'
+        }}
+      >
+        <div className="absolute inset-0 bg-white bg-opacity-70"></div>
+        <div className="w-full max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Side - Machine Info */}
+            <div className="text-center lg:text-left">
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, delay: 0.8 }}
-                className="flex flex-col sm:flex-row gap-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="group relative bg-red-600 text-white hover:bg-red-700 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-medium transition-all duration-300 hover:shadow-xl text-lg overflow-hidden"
-                >
-                  <span className="relative z-10 flex items-center justify-center">
-                    Explore Our Solutions
-                    <ArrowRight className="ml-2 sm:ml-3 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-transparent"
-                    initial={{ x: '-100%' }}
-                    whileHover={{ x: '100%' }}
-                    transition={{ duration: 0.6 }}
-                  />
-                </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="group relative bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-medium transition-all duration-300 hover:shadow-xl text-lg"
-                >
-                  <span className="relative z-10">Get Quote</span>
-                  <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg" />
-                </motion.button>
+                <h4 className="text-2xl md:text-3xl lg:text-4xl font-normal text-gray-900 leading-tight mb-6">
+                  {carouselImages[currentImageIndex].title}
+                </h4>
+                <div className="text-gray-800 mb-8 max-w-2xl">
+                  <p className="mb-6 text-lg leading-relaxed">
+                    {carouselImages[currentImageIndex].description} {carouselImages[currentImageIndex].features.join(' ')}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
+                  <Link
+                    to={carouselImages[currentImageIndex].link}
+                    className="inline-flex items-center justify-center px-8 py-3 bg-transparent text-gray-900 border border-gray-900 font-small rounded-md hover:bg-gray-100 transition-colors duration-300"
+                    state={{
+                      title: carouselImages[currentImageIndex].pageTitle,
+                      ...carouselImages[currentImageIndex].pageContent
+                    }}
+                  >
+                    Know More
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center px-8 py-3 bg-transparent text-gray-900 border border-gray-900 font-medium rounded-md hover:bg-gray-100 transition-colors duration-300"
+                  >
+                    Contact Us
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </div>
               </motion.div>
-            </motion.div>
+            </div>
 
-            {/* Right Side - Image with Glassy Effect */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.3 }}
-              className="relative"
-            >
-              <div className="relative">
-                {/* Glassy Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-blue-700/10 to-blue-600/20 backdrop-blur-md rounded-3xl border border-white/20"></div>
-                
-                {/* Main Image */}
-                <img 
-                  src="/images/homeback.jpg" 
-                  alt="Precision Engineering" 
-                  className="relative z-10 w-full h-auto rounded-3xl object-cover"
-                />
-                
-                {/* Additional Glassy Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent rounded-3xl"></div>
-                
-                {/* Floating Decorative Elements */}
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-500/30 to-blue-600/30 backdrop-blur-md rounded-full border border-white/20"
-                />
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 1, ease: "easeInOut" }}
-                  className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-red-500/30 to-red-600/30 backdrop-blur-md rounded-full border border-white/20"
-                />
+            {/* Right Side - Image Carousel */}
+            <div className="relative w-full h-full">
+              <div className="relative overflow-hidden rounded-xl w-full h-full">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentImageIndex}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="w-full h-full flex items-center justify-center"
+                  >
+                    <div className="w-full h-[500px] lg:h-[70vh] flex items-center justify-center p-4 lg:p-0">
+                      <img
+                        src={carouselImages[currentImageIndex].src}
+                        alt={carouselImages[currentImageIndex].title}
+                        className="w-full h-full object-contain border border-black/20 rounded-lg shadow-xl"
+                        style={{ maxWidth: '100%', maxHeight: '100%' }}
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = '/images/fallback.jpg';
+                        }}
+                      />
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
-            </motion.div>
+
+              {/* Carousel Navigation - Hidden */}
+              <div className="hidden">
+                <button
+                  onClick={prevImage}
+                  aria-label="Previous image hidden"
+                ></button>
+                {carouselImages.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentImageIndex(index)}
+                    aria-label={`Go to slide ${index + 1} hidden`}
+                  ></button>
+                ))}
+                <button
+                  onClick={nextImage}
+                  aria-label="Next image hidden"
+                ></button>
+              </div>
+            </div>
           </div>
+        </div>
+        {/* Decorative Divider */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-black/30 to-transparent">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-600/70 to-transparent h-0.5 -mt-px"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/30 to-transparent h-px blur-sm"></div>
         </div>
       </section>
 
-      {/* Blue Wavy Divider */}
-      <div className="relative w-full h-30 -mt-10">
-        <svg className="w-full h-full" viewBox="0 0 1200 80" preserveAspectRatio="none">
-          <path
-            d="M0,20 C150,5 300,5 450,20 C600,35 750,35 900,20 C1050,5 1200,5 1200,20 L1200,60 C1050,75 900,75 750,60 C600,45 450,45 300,60 C150,75 0,75 0,60 Z"
-            fill="rgba(59, 130, 246, 0.7)"
-          />
-          <path
-            d="M0,25 C150,10 300,10 450,25 C600,40 750,40 900,25 C1050,10 1200,10 1200,25 L1200,55 C1050,70 900,70 750,55 C600,40 450,40 300,55 C150,70 0,70 0,55 Z"
-            fill="rgba(37, 99, 235, 0.8)"
-          />
-          <path
-            d="M0,30 C150,15 300,15 450,30 C600,45 750,45 900,30 C1050,15 1200,15 1200,30 L1200,50 C1050,65 900,65 750,50 C600,35 450,35 300,50 C150,65 0,65 0,50 Z"
-            fill="rgba(29, 78, 216, 0.9)"
-          />
-        </svg>
-      </div>
-
       {/* Company Story Section */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900">
-              Our <span className="text-blue-600">Story</span>
-            </h2>
-            <p className="text-base md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Founded in {companyStory.founded}, we've grown from a small tool manufacturing unit
-              to a globally recognized precision engineering company.
-            </p>
-            <div className="w-32 h-1 bg-gradient-to-r from-blue-600 to-blue-400 mx-auto rounded-full mt-6"></div>
-          </motion.div>
+      <section 
+        className="py-20 relative overflow-hidden"
+        style={{
+          backgroundImage: "url('/images/ourstory.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          position: 'relative'
+        }}
+      >
+        {/* White overlay */}
+        <div className="absolute inset-0 bg-white/70"></div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-start gap-12 mb-16">
+            <motion.div
+              className="md:w-1/3 lg:w-1/4"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h4 className="text-4xl md:text-4xl font-bold text-gray-900 mb-6">
+                Our <span className="text-red-600 bg-clip-text bg-gradient-to-r from-red-600 to-red-800">Story</span>
+              </h4>
+              <div className="w-20 h-1 bg-red-600 mb-6 rounded-full"></div>
+              <p className="text-lg text-gray-600">
+                Since <span className="font-semibold text-red-600">{companyStory.founded}</span>, we've been committed to excellence in Precise engineering.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="md:w-2/3 lg:w-3/4 bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-md border border-gray-100"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <p className="text-gray-700 text-lg leading-relaxed">
+                From our humble beginnings as a tool manufacturing unit, we've grown into a globally recognized precise engineering company. Our journey has been marked by innovation, dedication to quality, and an unwavering commitment to our customers' success.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-start">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
+              className="order-2 md:order-1"
             >
-              <h3 className="text-xl md:text-3xl font-bold mb-6 text-gray-900">Our Mission</h3>
-              <p className="text-sm md:text-lg text-gray-700 mb-8 leading-relaxed">
-                {companyStory.mission}
-              </p>
-
-              <h3 className="text-xl md:text-3xl font-bold mb-6 text-gray-900">Our Vision</h3>
-              <p className="text-sm md:text-lg text-gray-700 mb-8 leading-relaxed">
-                {companyStory.vision}
-              </p>
+              <div className="relative w-full h-full overflow-hidden rounded-lg">
+                <img
+                  src="/images/metalcasting1.png"
+                  alt="Precision Metal Casting"
+                  className="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = '/images/fallback.jpg';
+                  }}
+                />
+              </div>
             </motion.div>
 
-            <motion.div
+            <motion.div 
+              className="space-y-8 order-1 md:order-2"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h3 className="text-xl md:text-3xl font-bold mb-6 text-gray-900">Core Values</h3>
-              <div className="space-y-3">
-                {companyStory.values.map((value, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-center gap-3 p-3 md:p-4 bg-gradient-to-r from-blue-50/50 to-white rounded-lg border border-gray-200 hover:border-blue-200 transition-colors"
-                  >
-                    <CheckCircle className="w-5 h-5 md:w-6 md:h-6 text-blue-600 flex-shrink-0" />
-                    <span className="text-base md:text-lg text-gray-800">{value}</span>
-                  </motion.div>
-                ))}
+              <div className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-md border border-gray-100">
+                <div className="w-12 h-1 bg-red-600 mb-4 rounded-full"></div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Our Mission</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  {companyStory.mission}
+                </p>
+              </div>
+
+              <div className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-md border border-gray-100">
+                <div className="w-12 h-1 bg-red-600 mb-4 rounded-full"></div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Our Vision</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  {companyStory.vision}
+                </p>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto">
+      {/* Competency Section with Background Image */}
+      <section className="py-20 relative overflow-hidden">
+        {/* Background Image with Lighter Overlay */}
+        <div
+          className="absolute inset-0 z-0 overflow-hidden"
+        >
+          <div
+            className="absolute inset-0 bg-cover bg-center scale-100 transform-gpu"
+            style={{
+              backgroundImage: "url('/images/gallaryback2.jpg')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              filter: 'blur(2px)'
+            }}
+          ></div>
+          <div className="absolute inset-0 bg-black/50">
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/80"></div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
+          {/* Top Row */}
+          <div className="flex flex-col lg:flex-row items-start gap-12">
+            {/* Left Text */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:w-1/3 relative"
+            >
+              <div className="relative z-20">
+                <div className="absolute -left-8 -top-4 w-16 h-1 bg-red-600"></div>
+                <h3 className="text-3xl font-bold leading-tight">
+                  <span className="text-gray-900">WHAT MAKES</span><br />
+                  <span className="text-red-600">US</span><br />
+                  <span className="text-gray-900">COMPETENT?</span>
+                </h3>
+              </div>
+
+            </motion.div>
+
+            {/* Right Cards */}
+            <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  title: "Challenging projects",
+                  subtitle: "Successfully delivered",
+                },
+                {
+                  title: "Top tier customers",
+                  subtitle: "Satisfied tooling solutions",
+                },
+                {
+                  title: "Well resourced",
+                  subtitle: "People and infrastructure",
+                },
+              ].map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="bg-red-600 p-6 text-white hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                >
+                  <h3 className="text-xl font-semibold mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-red-100 text-sm">
+                    {item.subtitle}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Quote Box */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-5xl mx-auto mt-16 border border-gray-300 p-8 text-center relative bg-white/90 backdrop-blur-md"
           >
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
-              Our <span className="text-blue-600">Achievements</span>
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-blue-400 mx-auto rounded-full"></div>
-          </motion.div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-4 md:gap-8">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -10 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="text-center group"
-              >
-                <motion.div
-                  className="text-blue-600 mb-4 flex justify-center"
-                  whileHover={{ scale: 1.2, rotate: 360 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 10 }}
-                >
-                  {stat.icon}
-                </motion.div>
-                <motion.div 
-                  className="text-2xl md:text-4xl font-bold text-gray-900 mb-2 bg-gradient-to-r from-gray-900 to-blue-600 bg-clip-text text-transparent group-hover:scale-110 transition-transform"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ delay: index * 0.1 + 0.5, type: "spring" }}
-                >
-                  <AnimatedCounter value={stat.value} />
-                </motion.div>
-                <div className="text-xs md:text-base text-gray-600 font-medium">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities Section */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900">
-              Our <span className="text-blue-600">Expertise</span> & <span className="text-blue-600">Capabilities</span>
-            </h2>
-            <p className="text-base md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Advanced manufacturing capabilities powered by cutting-edge technology
-              and skilled expertise with ISO 9001:2015 certification.
+            <div className="absolute inset-0 border-4 border-red-600/20 m-2 pointer-events-none "></div>
+            <p className="text-gray-800 text-lg">
+              By embracing modern technology and advanced machinery, we ensure precise, dependable tools delivered right the first time.
             </p>
-            <div className="w-32 h-1 bg-gradient-to-r from-blue-600 to-blue-400 mx-auto rounded-full mt-6"></div>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-            {capabilities.map((capability, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="bg-gradient-to-b from-white to-gray-50 rounded-2xl p-4 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-blue-100"
-              >
-                <motion.div
-                  className="text-blue-600 mb-4 md:mb-6"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  {capability.icon}
-                </motion.div>
-                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-4">{capability.title}</h3>
-                <p className="text-sm md:text-base text-gray-600 mb-4 md:mb-6">{capability.description}</p>
-                <ul className="space-y-2">
-                  {capability.features.map((feature, i) => (
-                    <motion.li
-                      key={i}
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.1 }}
-                      className="flex items-center text-gray-700 text-xs md:text-sm"
-                    >
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                      {feature}
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Clients Section */}
-      <section className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900">
-              Our <span className="text-blue-600">Trusted Clients</span>
-            </h2>
-            <p className="text-base md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Proud to partner with leading companies across various industries,
-              delivering precision engineering solutions that drive their success.
+            <p className="text-gray-900 font-semibold mt-2 text-red-600">
+              "First-time-right solutions with assured dimensional accuracy."
             </p>
-            <div className="w-32 h-1 bg-gradient-to-r from-blue-600 to-blue-400 mx-auto rounded-full mt-6"></div>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 md:gap-6">
-            {clients.map((client, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ scale: 1.05 }}
-                className="bg-white rounded-xl p-3 md:p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 hover:border-blue-200 flex flex-col items-center justify-center"
-              >
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className="h-8 md:h-12 w-auto mb-2 md:mb-3 object-contain"
-                />
-                <h3 className="text-xs md:text-xs font-medium text-gray-600 text-center">{client.name}</h3>
-              </motion.div>
-            ))}
-          </div>
+          {/* Side Gradients */}
+          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-black/80 to-transparent z-20"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-black/80 to-transparent z-20"></div>
+
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-2 text-gray-900">
-              WHY <span className="text-blue-600">CHOOSE</span> PRECISE TOOLS
-            </h2>
-          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {whyChooseUs.map((item, index) => (
+      {/* Machinery Showcase Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+            >
+              Our State-of-the-Art <span className="text-red-600">Machinery</span>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-lg text-gray-600 max-w-3xl mx-auto"
+            >
+              Equipped with advanced technology and Precise engineering tools to deliver exceptional quality and performance.
+            </motion.p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[1, 2, 3, 4, 5, 6].map((item) => (
               <motion.div
-                key={index}
+                key={item}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="bg-white rounded-xl p-4 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100"
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: item * 0.1 }}
+                className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 bg-white"
               >
-                <div className="flex flex-col items-start">
-                  {/* Icon with colored background */}
-                  <div className={`w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center mb-4 md:mb-6 ${index === 0 ? 'bg-blue-50' :
-                      index === 1 ? 'bg-green-50' :
-                        'bg-purple-50'
-                    }`}>
-                    <div className={`${index === 0 ? 'text-blue-600' :
-                        index === 1 ? 'text-green-600' :
-                          'text-purple-600'
-                      } text-lg md:text-xl`}>
-                      {item.icon}
-                    </div>
-                  </div>
-
-                  {/* Title with red text for the last part */}
-                  <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-4">
-                    {item.title.split(' ').map((word, i, arr) => (
-                      <span key={i} className={i === arr.length - 1 ? 'text-red-600' : ''}>
-                        {word}{i < arr.length - 1 ? ' ' : ''}
-                      </span>
-                    ))}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                    {item.description}
-                  </p>
-
-                  {/* Decorative line */}
-                  <div className={`w-12 h-1 md:w-16 rounded-full mt-4 md:mt-6 ${index === 0 ? 'bg-blue-600' :
-                      index === 1 ? 'bg-green-600' :
-                        'bg-purple-600'
-                    }`}></div>
+                <div className="aspect-w-16 aspect-h-9 overflow-hidden">
+                  <img
+                    src={`/images/facility${item}.jpg`}
+                    alt={`Machinery ${item}`}
+                    className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    {[
+                      'CNC Milling Machine',
+                      'Precise Lathe',
+                      'Grinding Equipment',
+                      'EDM Machine',
+                      'CMM Machine',
+                      'Laser Cutting Machine'
+                    ][item - 1]}
+                  </h3>
+                  <p className="text-gray-600">
+                    {[
+                      'High-Precise 5-axis CNC milling with advanced automation',
+                      'Computer-controlled lathe for complex turning operations',
+                      'Surface and cylindrical grinding for perfect finishes',
+                      'Electrical discharge machining for intricate shapes',
+                      'Coordinate measuring machine for quality assurance',
+                      'Laser cutting for precise and clean cuts'
+                    ][item - 1]}
+                  </p>
+                </div>
+                {/* <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                  <button className="text-white font-medium flex items-center group-hover:translate-y-0 translate-y-2 transition-transform duration-300">
+                    View Details <ArrowRight className="ml-2 w-4 h-4" />
+                  </button>
+                </div> */}
               </motion.div>
             ))}
           </div>
+
+          <div className="mt-12 text-center">
+
+          </div>
         </div>
       </section>
-    </div>
-  )
-}
 
-export default HomePage
+
+
+<section className="py-10 bg-white">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    {/* Heading */}
+    <div className="mb-10">
+      <h2 className="text-3xl font-bold text-gray-900">
+        WHY CHOOSE <span className="text-red-600">US</span>
+      </h2>
+      <div className="mt-3 w-16 h-1 bg-gray-300">
+        <div className="w-8 h-1 bg-red-600"></div>
+      </div>
+    </div>
+
+    {/* Cards */}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      {[
+        { title: "2 Decades of Experience", icon: <BuildOutlined /> },
+        { title: "ISO Certified Processes", icon: <SafetyCertificateOutlined /> },
+        { title: "Quality Assurance", icon: <VerifiedOutlined /> },
+        { title: "Customer Satisfaction", icon: <SmileOutlined /> },
+        { title: "On Time Delivery", icon: <ClockCircleOutlined /> },
+        { title: "Skillful Team", icon: <TeamOutlined /> },
+      ].map((item, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: index * 0.05 }}
+          className="group flex items-center gap-4 border border-gray-200 bg-gray-50 px-6 py-5 transition-all duration-300 hover:border-red-600"
+        >
+          {/* Icon */}
+          <div className="w-12 h-12 flex items-center justify-center bg-gray-200 text-gray-600 text-xl group-hover:bg-red-50 group-hover:text-red-600 transition-all">
+            {item.icon}
+          </div>
+
+          {/* Text */}
+          <p className="text-gray-800 font-medium group-hover:text-red-600 transition-colors">
+            {item.title}
+          </p>
+        </motion.div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+
+
+    </div>
+  );
+};
+
+export default HomePage;

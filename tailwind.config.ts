@@ -9,13 +9,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        black: {
+          '80': 'rgba(0, 0, 0, 0.8)',
+        },
+        red: {
+          '60': 'rgba(255, 0, 0, 0.6)',
+        },
+        gray: {
+          '30': 'rgba(128, 128, 128, 0.3)',
+        },
         modern: {
           blue: '#003366',
           lightBlue: '#0066CC',
-          silver: '#E5E7EB',
+          silver: 'rgba(0, 0, 0, 0.8)', // 80% black
           dark: '#FFFFFF',
-          accent: '#0080FF',
-          steel: '#4A5568',
+          accent: 'rgba(255, 0, 0, 0.6)', // 60% red
+          steel: 'rgba(128, 128, 128, 0.3)', // 30% grey
           platinum: '#F7FAFC',
           copper: '#B87333',
         },

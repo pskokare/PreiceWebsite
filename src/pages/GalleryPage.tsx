@@ -16,7 +16,7 @@ const GalleryPage = () => {
   ]
 
   const galleryImages = [
-    { id: 1, src: '/images/productgallary1.png', category: 'products', title: 'Precision Cutting Tools' },
+    { id: 1, src: '/images/productgallary1.png', category: 'products', title: 'PreciseCutting Tools' },
     { id: 2, src: '/images/productgallary2.jpg', category: 'products', title: 'Industrial Drill Set' },
     { id: 3, src: '/images/productgallary3.png', category: 'products', title: 'Digital Measuring Instruments' },
     { id: 4, src: '/images/productgallary4.jpg', category: 'products', title: 'Metal Shear Machine' },
@@ -26,7 +26,7 @@ const GalleryPage = () => {
     { id: 8, src: '/images/productgallary8.jpg', category: 'products', title: 'Tap and Die Set' },
     { id: 9, src: '/images/productgallary9.jpg', category: 'machinery', title: 'CNC Machining Center' },
     { id: 10, src: '/images/productgallary10.jpg', category: 'machinery', title: '5-Axis CNC Machine' },
-    { id: 11, src: '/images/productgallary11.jpg', category: 'machinery', title: 'Precision Grinder' },
+    { id: 11, src: '/images/productgallary11.jpg', category: 'machinery', title: 'PreciseGrinder' },
     { id: 12, src: '/images/productgallary12.jpg', category: 'machinery', title: 'Quality Control Equipment' },
     { id: 13, src: '/images/productgallary13.jpg', category: 'facilities', title: 'Production Floor' },
     { id: 14, src: '/images/productgallary14.jpg', category: 'facilities', title: 'Assembly Workshop' },
@@ -41,29 +41,39 @@ const GalleryPage = () => {
     { id: 23, src: '/images/productgallary23.jpg', category: 'machinery', title: 'Automated Production Line' },
     { id: 24, src: '/images/productgallary24.jpg', category: 'machinery', title: 'Robotic Manufacturing' },
     { id: 25, src: '/images/productgallary25.jpg', category: 'products', title: 'Custom Tool Solutions' },
-    { id: 26, src: '/images/productgallary26.jpg', category: 'products', title: 'Precision Components' },
+    { id: 26, src: '/images/productgallary26.jpg', category: 'products', title: 'PreciseComponents' },
     { id: 27, src: '/images/productgallary27.jpg', category: 'facilities', title: 'Shipping Department' },
     { id: 28, src: '/images/productgallary28.jpg', category: 'facilities', title: 'Client Meeting Room' },
     { id: 29, src: '/images/productgallary29.jpg', category: 'team', title: 'Training Session' }
   ]
 
-  const filteredImages = galleryImages.filter(image => 
+  const filteredImages = galleryImages.filter(image =>
     selectedCategory === 'all' || image.category === selectedCategory
   )
 
   return (
     <div className="pt-0 min-h-screen">
       {/* Hero Section */}
-      <section className="pt-32 pb-16 md:pt-28 md:pb-28 px-4 relative -mt-20">
-        {/* Background Image */}
+      <section className="pt-32 pb-16 md:pt-28 md:pb-28 px-4 relative -mt-20 overflow-hidden min-h-[40vh] md:h-[45vh] lg:h-[55vh]">
+        {/* Background Image with Effects */}
         <div className="absolute inset-0">
-          <img 
-            src="/images/gallaryback.jpg" 
-            alt="Gallery Background" 
-            className="w-full h-full object-cover"
-          />
-          {/* Dark Overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 via-blue-800/30 to-blue-900/40"></div>
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src="/images/DIESMAKING.jpg"
+              alt="Gallery Background"
+              className="w-full h-full object-cover scale-105 blur-sm"
+            />
+          </div>
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-black/70"></div>
+          {/* Enhanced Side Shadows */}
+          <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black/95 via-black/70 to-transparent"></div>
+          <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-black/95 via-black/70 to-transparent"></div>
+          {/* Additional edge shadows for depth */}
+          <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/80 to-transparent"></div>
+          <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/80 to-transparent"></div>
+          {/* Vignette Effect */}
+          <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]"></div>
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
@@ -72,24 +82,27 @@ const GalleryPage = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600/10 to-blue-400/10 rounded-full mb-6">
-              <Camera className="w-5 h-5 text-blue-600" />
-              <span className="text-blue-600 font-semibold">Visual Showcase</span>
+
+            <div className="mb-8">
+              <h3 className="text-5xl font-light font-bold text-white mt-10">
+                <span className="text-white">OUR GALLARY</span>
+                {/* <div className="mt-2">
+                  <div className="h-1 bg-red-600 w-24 mx-auto"></div>
+                  <div className="h-0.5 bg-red-400 w-16 mx-auto mt-0.5"></div>
+                </div> */}
+              </h3>
             </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-600 to-gray-900 bg-clip-text text-transparent">
-              Our <span className="text-blue-600">Gallery</span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Explore our state-of-the-art facilities, precision products, 
+            {/* <p className="text-lg md:text-xl text-white-600 max-w-3xl mx-auto mb-8">
+              Explore our state-of-the-art facilities, Preciseproducts,
               and the dedicated team behind our manufacturing excellence.
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm text-gray-500">
+            </p> */}
+            <div className="flex items-center justify-center gap-4 text-sm text-white-500">
               <span className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                <div className="w-2 h-2 bg-white-600 rounded-full"></div>
                 {galleryImages.length} Images
               </span>
               <span className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                <div className="w-2 h-2 bg-greenite-600 rounded-full"></div>
                 {categories.length - 1} Categories
               </span>
             </div>
@@ -106,11 +119,10 @@ const GalleryPage = () => {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`px-4 py-2 rounded-lg transition-all duration-300 font-medium ${
-                    selectedCategory === category.id
-                      ? 'bg-gradient-to-r from-blue-600 to-blue-400 text-white shadow-lg'
-                      : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-md'
-                  }`}
+                  className={`px-4 py-2 rounded-lg transition-all duration-300 font-medium ${selectedCategory === category.id
+                      ? 'bg-gradient-to-r from-gray-700 to-gray-600 text-white shadow-lg'
+                      : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-400 hover:shadow-md'
+                    }`}
                 >
                   {category.name}
                 </button>
@@ -119,21 +131,19 @@ const GalleryPage = () => {
             <div className="flex gap-2">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-3 rounded-lg transition-all duration-300 ${
-                  viewMode === 'grid'
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-400 text-white shadow-lg'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-md'
-                }`}
+                className={`p-3 rounded-lg transition-all duration-300 ${viewMode === 'grid'
+                    ? 'bg-gradient-to-r from-gray-700 to-gray-600 text-white shadow-lg'
+                    : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-400 hover:shadow-md'
+                  }`}
               >
                 <Grid className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-3 rounded-lg transition-all duration-300 ${
-                  viewMode === 'list'
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-400 text-white shadow-lg'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-md'
-                }`}
+                className={`p-3 rounded-lg transition-all duration-300 ${viewMode === 'list'
+                    ? 'bg-gradient-to-r from-gray-700 to-gray-600 text-white shadow-lg'
+                    : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-400 hover:shadow-md'
+                  }`}
               >
                 <List className="w-5 h-5" />
               </button>
@@ -143,7 +153,7 @@ const GalleryPage = () => {
       </section>
 
       {/* Gallery Grid/List */}
-      <section className="py-16 px-4 bg-gradient-to-b from-blue-50 to-white">
+      <section className="py-16 px-4 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto">
           {viewMode === 'grid' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
@@ -219,9 +229,9 @@ const GalleryPage = () => {
   )
 }
 
-const GalleryImage = ({ image, index, onClick }: { 
-  image: any; 
-  index: number; 
+const GalleryImage = ({ image, index, onClick }: {
+  image: any;
+  index: number;
   onClick: () => void;
 }) => {
   return (
@@ -249,8 +259,8 @@ const GalleryImage = ({ image, index, onClick }: {
         </div>
         <div className="absolute bottom-4 left-4 right-4">
           <h3 className="text-white font-bold text-base mb-1">{image.title}</h3>
-          <p className="text-blue-300 text-sm capitalize flex items-center gap-1">
-            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+          <p className="text-gray-500 text-sm capitalize flex items-center gap-1">
+            <div className="w-2 h-2 bg-gray-500 rounded-full"></div>
             {image.category}
           </p>
         </div>
@@ -259,9 +269,9 @@ const GalleryImage = ({ image, index, onClick }: {
   )
 }
 
-const GalleryListItem = ({ image, index, onClick }: { 
-  image: any; 
-  index: number; 
+const GalleryListItem = ({ image, index, onClick }: {
+  image: any;
+  index: number;
   onClick: () => void;
 }) => {
   return (

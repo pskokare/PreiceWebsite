@@ -48,7 +48,7 @@ const ContactPage = () => {
   const faqData = [
     {
       question: "What types of metal components do you manufacture?",
-      answer: "We manufacture a wide range of metal components including precision machined parts, tooling components, die casting parts, sheet metal fabrications, and custom metal assemblies for various industrial applications."
+      answer: "We manufacture a wide range of metal components including Precisemachined parts, tooling components, die casting parts, sheet metal fabrications, and custom metal assemblies for various industrial applications."
     },
     {
       question: "What materials do you work with?",
@@ -79,8 +79,8 @@ const ContactPage = () => {
       answer: "We serve multiple industries including automotive, aerospace, defense, heavy machinery, electrical equipment, consumer goods, and general manufacturing sectors."
     },
     {
-      question: "How do you ensure precision and accuracy?",
-      answer: "We use advanced CNC machinery, coordinate measuring machines (CMM), and strict process controls. Our tolerance capabilities go up to ±0.005mm for precision components."
+      question: "How do you ensure Preciseand accuracy?",
+      answer: "We use advanced CNC machinery, coordinate measuring machines (CMM), and strict process controls. Our tolerance capabilities go up to ±0.005mm for Precisecomponents."
     },
     {
       question: "Do you provide after-sales support and warranty?",
@@ -90,126 +90,91 @@ const ContactPage = () => {
 
   const contactInfo = [
     {
-      icon: <Phone className="w-6 h-6" />,
+      icon: <Phone className="w-5 h-5" />,
       title: 'Phone',
-      details: ['+91 98765 43210', '+91 87654 32109'],
-      color: 'text-blue-600'
+      details: ['+91 98765 43210', '+91 87654 32109']
     },
     {
-      icon: <Mail className="w-6 h-6" />,
+      icon: <Mail className="w-5 h-5" />,
       title: 'Email',
-      details: ['info@precisetools.com', 'sales@precisetools.com'],
-      color: 'text-blue-600'
+      details: ['info@precisetools.com', 'sales@precisetools.com']
     },
     {
-      icon: <MapPin className="w-6 h-6" />,
+      icon: <MapPin className="w-5 h-5" />,
       title: 'Address',
       details: [
         'Industrial Area, Phase 2',
-        'Mumbai - 400001, Maharashtra',
-        'India'
-      ],
-      color: 'text-blue-600'
+        'Mumbai - 400001, Maharashtra'
+      ]
     },
     {
-      icon: <Clock className="w-6 h-6" />,
+      icon: <Clock className="w-5 h-5" />,
       title: 'Business Hours',
       details: [
         'Mon - Fri: 9:00 AM - 6:00 PM',
         'Sat: 9:00 AM - 2:00 PM',
         'Sun: Closed'
-      ],
-      color: 'text-blue-600'
+      ]
     }
   ]
 
   return (
-    <div className="pt-0 min-h-screen">
+    <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="pt-32 pb-16 md:pt-28 md:pb-28 px-4 relative -mt-20">
-        {/* Background Image */}
-        <div className="absolute inset-0">
+      <section className="relative min-h-[40vh] md:h-[45vh] lg:h-[55vh] flex items-center justify-center">
+        <div className="absolute inset-0 overflow-hidden">
           <img 
             src="/images/contactback.jpg" 
             alt="Contact Background" 
             className="w-full h-full object-cover"
           />
-          {/* Dark Overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 via-blue-800/30 to-blue-900/40"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="max-w-4xl mx-auto relative z-10 text-center px-4">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
+            transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600/10 to-blue-400/10 rounded-full mb-6">
-              <Mail className="w-5 h-5 text-white-600" />
-              <span className="text-white-600 font-semibold text-sm">Get In Touch</span>
-            </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-600 to-gray-900 bg-clip-text text-transparent">
-              Contact <span className="text-blue-600">Us</span>
-            </h1>
-            <p className="text-base md:text-lg lg:text-xl text-gray-900 max-w-3xl mx-auto">
-              Get in touch with our team to discuss your manufacturing requirements 
-              and discover how we can help bring your projects to life.
+            <h1 className="text-5xl font-light font-bold text-white mt-2">CONTACT US</h1>
+            <p className="text-gray-300 max-w-2xl mx-auto">
+              Get in touch with our team to discuss your requirements
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Blue Wavy Divider */}
-      <div className="relative w-full h-24 -mt-8">
-        <svg className="w-full h-full" viewBox="0 0 1200 96" preserveAspectRatio="none">
-          <path d="M0,24 C150,12 300,12 450,24 C600,36 750,36 900,24 C1050,12 1200,12 1200,24 L1200,72 C1050,84 900,84 750,72 C600,60 450,60 300,72 C150,84 0,84 0,72 Z" fill="rgba(59, 130, 246, 0.7)" />
-          <path d="M0,30 C150,18 300,18 450,30 C600,42 750,42 900,30 C1050,18 1200,18 1200,30 L1200,66 C1050,78 900,78 750,66 C600,54 450,54 300,66 C150,78 0,78 0,66 Z" fill="rgba(37, 99, 235, 0.8)" />
-          <path d="M0,36 C150,24 300,24 450,36 C600,48 750,48 900,36 C1050,24 1200,24 1200,36 L1200,60 C1050,72 900,72 750,60 C600,48 450,48 300,60 C150,72 0,72 0,60 Z" fill="rgba(29, 78, 216, 0.9)" />
-        </svg>
-      </div>
-
-      {/* Contact Info Cards */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {contactInfo.map((info, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200"
-              >
-                <div className={`${info.color} mb-4 flex justify-center`}>
-                  {info.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{info.title}</h3>
-                <div className="space-y-1">
-                  {info.details.map((detail, i) => (
-                    <p key={i} className="text-gray-700 text-sm font-medium">{detail}</p>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+      {/* Contact Info */}
+      <section className="py-12 px-4 bg-white">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6">
+          {contactInfo.map((info, index) => (
+            <div key={index} className="text-center p-6 border border-gray-200 rounded">
+              <div className="text-red-600 mb-3 flex justify-center">
+                {info.icon}
+              </div>
+              <h3 className="text-gray-900 mb-2">{info.title}</h3>
+              <div className="space-y-1 text-gray-600">
+                {info.details.map((detail, i) => (
+                  <p key={i} className="text-sm">{detail}</p>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Contact Form & Map */}
-      <section className="py-16 px-4 bg-gradient-to-b from-white to-blue-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
+      <section className="py-12 px-4 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8">
             {/* Contact Form */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="bg-white p-8 rounded shadow-sm"
             >
-              <h2 className="text-3xl font-bold mb-6">
-                Send us a <span className="text-blue-600">Message</span>
-              </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-blue-400 mb-6 rounded-full"></div>
+              <h2 className="text-2xl text-gray-800 mb-6">Send us a Message</h2>
 
               {isSubmitted && (
                 <motion.div
@@ -322,7 +287,7 @@ const ContactPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-lg font-semibold hover:shadow-lg transition-shadow disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -339,60 +304,84 @@ const ContactPage = () => {
               </form>
             </motion.div>
 
-            {/* Map & Additional Info */}
+            {/* Map Section */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="space-y-8"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="bg-white p-6 rounded shadow-sm h-full flex flex-col"
             >
-              {/* Map Placeholder */}
-              <div className="bg-white rounded-xl overflow-hidden h-96 shadow-lg border border-gray-200">
-                <div className="w-full h-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">Our Location</h3>
-                    <p className="text-gray-700">Industrial Area, Phase 2</p>
-                    <p className="text-gray-700">Mumbai - 400001, Maharashtra</p>
+              <h2 className="text-2xl text-gray-800 mb-6">Our Location</h2>
+              <div className="bg-gray-100 rounded overflow-hidden h-64 flex-1 relative">
+                {/* Map Placeholder with Grid */}
+                <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100">
+                  {/* Grid Pattern */}
+                  <div className="absolute inset-0 opacity-20" style={{
+                    backgroundImage: 'linear-gradient(to right, #9ca3af 1px, transparent 1px), linear-gradient(to bottom, #9ca3af 1px, transparent 1px)',
+                    backgroundSize: '40px 40px'
+                  }}></div>
+                  
+                  {/* Location Marker */}
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+                    <div className="relative">
+                      <div className="w-12 h-12 bg-red-600/20 rounded-full flex items-center justify-center mx-auto">
+                        <MapPin className="w-6 h-6 text-red-600" />
+                      </div>
+                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-red-600 rotate-45"></div>
+                    </div>
+                    <div className="mt-6 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-sm inline-block">
+                      <p className="text-sm font-medium text-gray-800">Precise Tools India</p>
+                      <p className="text-xs text-gray-600">Industrial Area, Phase 2</p>
+                      <p className="text-xs text-gray-600">Mumbai - 400001, Maharashtra</p>
+                    </div>
+                  </div>
+                  
+                  {/* Compass */}
+                  <div className="absolute bottom-3 right-3 bg-white p-2 rounded-full shadow">
+                    <div className="w-8 h-8 rounded-full border-2 border-gray-200 flex items-center justify-center">
+                      <span className="text-xs font-medium text-gray-700">N</span>
+                    </div>
                   </div>
                 </div>
               </div>
-
-              {/* Quick Contact */}
-              <div className="bg-gradient-to-br from-blue-600 to-blue-400 rounded-xl p-8 shadow-lg">
-                <h3 className="text-2xl font-bold text-white mb-4">
-                  Need Quick Assistance?
-                </h3>
-                <p className="text-white/90 mb-6">
-                  Our sales team is ready to help you find the perfect solution 
-                  for your manufacturing needs.
-                </p>
-                <div className="space-y-3">
-                  <a href="tel:+919876543210" className="flex items-center gap-3 text-white hover:text-white/80 transition-colors">
-                    <Phone className="w-5 h-5" />
-                    <span>+91 98765 43210</span>
-                  </a>
-                  <a href="mailto:info@precisetools.com" className="flex items-center gap-3 text-white hover:text-white/80 transition-colors">
-                    <Mail className="w-5 h-5" />
-                    <span>info@precisetools.com</span>
-                  </a>
+              
+              <div className="mt-6 space-y-3">
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Phone className="w-4 h-4 text-red-600" />
+                  <span>+91 98765 43210</span>
+                </div>
+                <div className="flex items-center gap-3 text-gray-700">
+                  <Mail className="w-4 h-4 text-red-600" />
+                  <span>info@precisetools.com</span>
                 </div>
               </div>
 
               {/* FAQ Link */}
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
-                <h3 className="text-lg font-bold text-gray-900 mb-3">
-                  Frequently Asked Questions
-                </h3>
-                <p className="text-gray-700 mb-4">
-                  Find answers to common questions about our products and services.
-                </p>
-                <button 
-                  onClick={() => setIsFaqModalOpen(true)}
-                  className="text-blue-600 hover:text-blue-700 transition-colors font-medium"
-                >
-                  View FAQ →
-                </button>
+              <div className="bg-white p-6 border border-gray-200 rounded">
+                <div className="flex items-start gap-4">
+                  <div className="bg-red-50 p-2 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-red-600" viewBox="0 0 20 20" fill="currentColor">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg text-gray-900 mb-2">
+                      Common Inquiries
+                    </h3>
+                    <p className="text-gray-600 text-sm mb-4">
+                      Explore our comprehensive FAQ section for detailed information about our manufacturing capabilities and services.
+                    </p>
+                    <button 
+                      onClick={() => setIsFaqModalOpen(true)}
+                      className="text-sm text-red-600 hover:text-red-700 transition-colors font-medium inline-flex items-center gap-1"
+                    >
+                      View All Questions
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -409,7 +398,7 @@ const ContactPage = () => {
             className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
           >
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-400 p-6 text-white">
+            <div className="bg-gradient-to-r from-gray-800 to-gray-700 p-6 text-white">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-2xl font-bold mb-2">Frequently Asked Questions</h2>
@@ -446,9 +435,9 @@ const ContactPage = () => {
                       </h3>
                       <div className="flex-shrink-0">
                         {expandedFaq === index ? (
-                          <ChevronUp className="w-5 h-5 text-blue-600" />
+                          <ChevronUp className="w-5 h-5 text-red-600" />
                         ) : (
-                          <ChevronDown className="w-5 h-5 text-blue-600" />
+                          <ChevronDown className="w-5 h-5 text-red-600" />
                         )}
                       </div>
                     </button>
@@ -478,14 +467,14 @@ const ContactPage = () => {
                   <div className="flex gap-3">
                     <a
                       href="tel:+919876543210"
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2"
                     >
                       <Phone className="w-4 h-4" />
                       Call Us
                     </a>
                     <a
                       href="mailto:info@precisetools.com"
-                      className="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-2"
+                      className="px-4 py-2 border border-red-600 text-red-600 rounded-lg hover:bg-red-50 transition-colors flex items-center gap-2"
                     >
                       <Mail className="w-4 h-4" />
                       Email Us
