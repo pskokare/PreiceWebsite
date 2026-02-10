@@ -121,23 +121,51 @@ const AboutPage = () => {
 
               {/* LEFT CONTENT */}
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+                initial={{ opacity: 0, x: -60, rotateY: 15 }}
+                whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
               >
-                <div className="mb-2">
+                <motion.div 
+                  className="mb-2"
+                  initial={{ opacity: 0, y: -20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                >
                   <div className="text-xs font-medium text-gray-500 uppercase tracking-widest">
                     About Our Company
                   </div>
-                  <div className="flex flex-col items-start mt-1">
+                  <motion.div 
+                    className="flex flex-col items-start mt-1"
+                    initial={{ opacity: 0, scaleX: 0 }}
+                    whileInView={{ opacity: 1, scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                  >
                     <div className="h-0.5 w-12 bg-red-400 mb-0.5"></div>
                     <div className="h-0.5 w-16 bg-red-400"></div>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
 
-                <h3 className="text-4xl md:text-5xl font-bold mb-8 text-gray-900">
-                  <span className="italic text-gray-600">Excellence in</span> <span className="text-gray-700">Precise Tooling</span>
-                </h3>
+                <motion.h3 
+                  className="text-4xl md:text-5xl font-bold mb-8 text-gray-900"
+                  initial={{ opacity: 0, y: 30, rotateX: 10 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
+                  <span className="italic text-gray-600">Excellence in</span>{" "}
+                  <motion.span 
+                    className="text-gray-700"
+                    initial={{ scale: 0.8 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.8 }}
+                  >
+                    Precise Tooling
+                  </motion.span>
+                </motion.h3>
 
                 <div className="space-y-6">
                   <p className="text-lg text-gray-700 leading-relaxed">
@@ -244,40 +272,130 @@ const AboutPage = () => {
           {/* Content */}
           <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 text-center">
             {/* Heading */}
-            <h2 className="text-2xl md:text-3xl font-semibold text-black mb-12">
+            <motion.h2 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-2xl md:text-3xl font-semibold text-black mb-12"
+            >
               Manufacturing <span className="text-black">Capabilities</span>
-            </h2>
+            </motion.h2>
 
             {/* Cards */}
             <div className="grid md:grid-cols-3 gap-8 mb-12">
-              <div className="bg-black/80 border border-gray-500 p-8 rounded-2xl shadow-xl text-white hover:-translate-y-2 transition">
-                <h3 className="text-xl font-semibold mb-2 text-red-500">
+              <motion.div 
+                className="bg-black/80 border border-gray-500 p-8 rounded-2xl shadow-xl text-white cursor-pointer"
+                initial={{ opacity: 0, y: 50, rotateX: 15 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  y: -10,
+                  rotateX: 5,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                <motion.h3 
+                  className="text-xl font-semibold mb-2 text-red-500"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.2 }}
+                >
                   Quality
-                </h3>
-                <p className="text-gray-300 text-lg">For Enduring Products</p>
-              </div>
+                </motion.h3>
+                <motion.p 
+                  className="text-gray-300 text-lg"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 }}
+                >
+                  For Enduring Products
+                </motion.p>
+              </motion.div>
 
-              <div className="bg-black/80 border border-gray-500 p-8 rounded-2xl shadow-xl text-white hover:-translate-y-2 transition">
-                <h3 className="text-xl font-semibold mb-2 text-red-500">
+              <motion.div 
+                className="bg-black/80 border border-gray-500 p-8 rounded-2xl shadow-xl text-white cursor-pointer"
+                initial={{ opacity: 0, y: 50, rotateX: 15 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  y: -10,
+                  rotateX: 5,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                <motion.h3 
+                  className="text-xl font-semibold mb-2 text-red-500"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 }}
+                >
                   Innovation
-                </h3>
-                <p className="text-gray-300 text-lg">For Efficient Results</p>
-              </div>
+                </motion.h3>
+                <motion.p 
+                  className="text-gray-300 text-lg"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.4 }}
+                >
+                  For Efficient Results
+                </motion.p>
+              </motion.div>
 
-              <div className="bg-black/80 border border-gray-500 p-8 rounded-2xl shadow-xl text-white hover:-translate-y-2 transition">
-                <h3 className="text-xl font-semibold mb-2 text-red-500">
+              <motion.div 
+                className="bg-black/80 border border-gray-500 p-8 rounded-2xl shadow-xl text-white cursor-pointer"
+                initial={{ opacity: 0, y: 50, rotateX: 15 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  y: -10,
+                  rotateX: 5,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                <motion.h3 
+                  className="text-xl font-semibold mb-2 text-red-500"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.4 }}
+                >
                   Growth
-                </h3>
-                <p className="text-gray-300 text-lg">For Building Credibility</p>
-              </div>
+                </motion.h3>
+                <motion.p 
+                  className="text-gray-300 text-lg"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.5 }}
+                >
+                  For Building Credibility
+                </motion.p>
+              </motion.div>
             </div>
 
             {/* Description Text */}
-            <p className="max-w-4xl mx-auto text-lg font-medium text-gray-300 leading-relaxed">
+            <motion.p 
+              className="max-w-4xl mx-auto text-lg font-medium text-gray-300 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               Precise Tools delivers comprehensive manufacturing solutions backed by
               decades of experience, cutting-edge technology, and an unwavering
               commitment to quality and customer satisfaction.
-            </p>
+            </motion.p>
           </div>
         </section>
         <section className="w-full py-20 px-6 bg-white">

@@ -1,8 +1,21 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Cpu, Settings, Wrench, Hammer, Zap, Shield, Users, Clock, Search, Filter, Eye, ShoppingCart, Award, Star, CheckCircle, Download, TrendingUp, Box, Package } from 'lucide-react'
-
-import { LaptopOutlined, ToolOutlined, BuildOutlined, ThunderboltOutlined, CheckCircleOutlined } from '@ant-design/icons'
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  CodeOutlined,
+  ToolOutlined,
+  BuildOutlined,
+  ThunderboltOutlined,
+  CheckCircleOutlined,
+  DashboardOutlined,
+  SafetyCertificateOutlined,
+  SettingOutlined,
+  ApiOutlined,
+  RobotOutlined,
+  CloudServerOutlined,
+  PhoneOutlined,
+  CheckOutlined,
+  DownOutlined
+} from '@ant-design/icons';
 
 const ServicesPage = () => {
   const [activeService, setActiveService] = useState<number | null>(null);
@@ -13,9 +26,9 @@ const ServicesPage = () => {
   const services = [
     {
       id: 1,
-      icon: <LaptopOutlined className="w-12 h-12 text-black" />,
+      icon: <CodeOutlined style={{ fontSize: '32px' }} />,
       title: 'CNC Machining',
-      description: 'PreciseCNC machining services with advanced 5-axis capabilities',
+      description: 'Precise CNC machining services with advanced 5-axis capabilities',
       features: [
         '5-Axis CNC Machining',
         'Tolerance up to ±0.005mm',
@@ -26,50 +39,50 @@ const ServicesPage = () => {
       image: '/images/facility1.jpg'
     },
     {
-      id: 2,
-      icon: <ToolOutlined className="w-12 h-12 text-black" />,
-      title: 'Metal Fabrication',
-      description: 'Comprehensive metal fabrication solutions for industrial applications',
-      features: [
-        'Custom fabrication',
-        'Welding services',
-        'Sheet metal work',
-        'Assembly services',
-        'Surface finishing'
-      ],
-      image: '/images/facility2.jpg'
-    },
-    {
-      id: 3,
-      icon: <BuildOutlined className="w-12 h-12 text-black" />,
-      title: 'Tool Manufacturing',
-      description: 'Custom tool design and manufacturing for specific industrial needs',
-      features: [
-        'Custom tool design',
-        'Precisegrinding',
-        'Heat treatment',
-        'Quality inspection',
-        'Tool reconditioning'
-      ],
-      image: '/images/facility3.jpg'
-    },
-    {
       id: 4,
-      icon: <Hammer className="w-12 h-12 text-black" />,
-      title: 'Heavy Engineering',
-      description: 'Large-scale engineering projects and heavy machinery components',
+      icon: <ThunderboltOutlined style={{ fontSize: '32px' }} />,
+      title: 'Rapid Prototyping',
+      description: 'Quick turn prototyping services for product development',
       features: [
-        'Heavy component machining',
-        'Assembly of large systems',
-        'Structural fabrication',
-        'On-site installation',
-        'Maintenance services'
+        '3D printing',
+        'CNC prototyping',
+        'Rapid tooling',
+        'Functional testing',
+        'Design for manufacturability'
       ],
       image: '/images/facility4.jpg'
     },
     {
+      id: 3,
+      icon: <BuildOutlined style={{ fontSize: '32px' }} />,
+      title: 'Tool & Die Making',
+      description: 'High-precision tool and die manufacturing',
+      features: [
+        'Progressive dies',
+        'Injection molds',
+        'Stamping dies',
+        'Jigs & fixtures',
+        'Precision grinding'
+      ],
+      image: '/images/facility3.jpg'
+    },
+    {
+      id: 2,
+      icon: <ToolOutlined style={{ fontSize: '32px' }} />,
+      title: 'Metal Fabrication',
+      description: 'Comprehensive metal fabrication solutions for industrial applications',
+      features: [
+        'Laser cutting',
+        'Metal forming',
+        'Welding services',
+        'Custom fabrication',
+        'Quality inspection'
+      ],
+      image: '/images/facility2.jpg'
+    },
+    {
       id: 5,
-      icon: <ThunderboltOutlined className="w-12 h-12 text-black" />,
+      icon: <ThunderboltOutlined style={{ fontSize: '32px' }} />,
       title: 'Rapid Prototyping',
       description: 'Fast prototyping services for product development and testing',
       features: [
@@ -83,7 +96,7 @@ const ServicesPage = () => {
     },
     {
       id: 6,
-      icon: <CheckCircleOutlined className="w-12 h-12 text-black" />,
+      icon: <SafetyCertificateOutlined style={{ fontSize: '32px' }} />,
       title: 'Quality Inspection',
       description: 'Comprehensive quality control and inspection services',
       features: [
@@ -311,15 +324,26 @@ const ServicesPage = () => {
   return (
     <div className="pt-0 min-h-screen bg-gradient-to-b from-blue-50 to-blue-100">
       {/* Hero Section - Keeping the Services Hero */}
-      <section className="pt-32 pb-16 md:pt-28 md:pb-28 px-4 min-h-[40vh] md:h-[45vh] lg:h-[55vh] relative bg-gradient-to-br from-modern-dark to-modern-dark/80 -mt-20">
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100 z-0"
-          style={{ backgroundImage: 'url("/images/aboutusback1.jpg")' }}
-        ></div>
-
-        {/* Overlay for subtle dim effect */}
-        <div className="absolute inset-0 bg-black/30 z-0"></div>
+      <section className="pt-24 pb-12 md:pt-20 md:pb-16 px-4 relative min-h-[40vh] md:h-[45vh] lg:h-[55vh] flex items-start overflow-hidden -mt-16">
+        {/* Background Image with overlay */}
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Center shadow - stronger and larger */}
+          <div className="absolute inset-0 shadow-[inset_0_0_250px_120px_rgba(0,0,0,0.9)] z-10"></div>
+          
+          {/* Side shadows - wider and more intense */}
+          <div className="absolute inset-0 shadow-[inset_190px_0_200px_-100px_rgba(0,0,0,0.95)] z-10"></div>
+          <div className="absolute inset-0 shadow-[inset_-190px_0_200px_-100px_rgba(0,0,0,0.95)] z-10"></div>
+          
+          {/* Top shadow - added for more depth */}
+          <div className="absolute inset-0 shadow-[inset_0_150px_150px_-100px_rgba(0,0,0,0.9)] z-10"></div>
+          <img
+            src="/images/aboutusback2.jpg"
+            alt="Services Background"
+            className="w-full h-full object-cover"
+          />
+          {/* Dark Overlay for text readability - slightly darker */}
+          <div className="absolute inset-0 bg-black/90"></div>
+        </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
@@ -329,11 +353,22 @@ const ServicesPage = () => {
             className="text-center relative z-20"
           >
             {/* Metallic Shiny Heading */}
-            <h4 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-12 text-transparent bg-gradient-to-r from-gray-200 via-gray-400 to-white bg-[length:200%_200%] bg-clip-text animate-[shine_3s_linear_infinite]">
-               <span className="text-transparent bg-gradient-to-r from-gray-200 via-gray-400 to-white bg-[length:200%_200%] bg-clip-text animate-[shine_3s_linear_infinite] text-5xl font-light font-bold text-white">
-                OUR PRODUCT & SERVICES
+            {/* Since 2012 Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-block"
+            >
+              <span className="inline-block mt-8 px-4 py-2 bg-gradient-to-r from-red-300 to-red-700 text-white rounded-full text-sm font-bold shadow-2xl backdrop-blur-sm">
+                Since 2012
               </span>
-            </h4>
+            </motion.div>
+
+            {/* Main Heading */}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-300 leading-tight drop-shadow-2xl text-5xl font-light font-bold text-white">
+              OUR PRODUCT & SERVICES
+            </h1>
 
             {/* Description */}
             {/* <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto">
@@ -355,115 +390,326 @@ const ServicesPage = () => {
       </section>
 
       {/* Products Section */}
-      <section className="py-16 bg-white overflow-hidden">
+      <section className="py-16 px-4 bg-white">
         <div className="container mx-auto px-4">
           {/* Section Heading */}
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Products</h2>
             <div className="w-24 h-1 bg-red-600 mx-auto mb-6"></div>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Explore our wide range of high-Precisetools and equipment designed for industrial excellence.
-            </p>
+Explore our wide range of high-precision tools and equipment, designed to support accuracy-driven manufacturing and industrial performance.            </p>
           </div>
 
-          {/* Auto-scrolling Carousel */}
-          {filteredProducts.length > 0 && (
-            <div className="relative overflow-hidden py-4">
+          {/* Products Content */}
+          <div className="flex flex-col md:flex-row gap-8 items-center">
+            {/* Left Side - Image */}
+            <div className="w-full md:w-1/2">
               <motion.div
-                className="flex gap-6 w-max"
-                animate={{ x: ['0%', '-50%'] }}
-                transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className="relative overflow-hidden"
               >
-                {duplicatedProducts.map((product, index) => (
-                  <div key={`${product.id}-${index}`} className="w-80 flex-shrink-0">
-                    <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 h-full flex flex-col relative group">
-
-                      {/* Image with hover overlay */}
-                      <div className="h-48 overflow-hidden relative group">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-                      </div>
-
-                      {/* Card Content */}
-                      <div className="p-6 flex-1 flex flex-col">
-                        <span className="text-sm font-medium text-red-600 bg-red-50 px-2 py-1 rounded mb-2">
-                          {product.category.charAt(0).toUpperCase() + product.category.slice(1)}
-                        </span>
-                        <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">{product.name}</h3>
-                        <p className="text-gray-600 text-sm mb-4 line-clamp-3">{product.description}</p>
-
-                        {/* Tags */}
-                        {product.tags && (
-                          <div className="mt-auto flex flex-wrap gap-1 mb-4">
-                            {product.tags.map((tag, i) => (
-                              <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                    </div>
-                  </div>
-                ))}
+                <img
+                  src="/images/Shell Mould 2 Wheeler Cylinder Block1..png"
+                  alt="Shell Mould 2 Wheeler Cylinder Block"
+                  className="w-5/6 h-auto object-contain mx-auto"
+                />
               </motion.div>
-
-              {/* Gradient overlays for smooth edges */}
-              <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-              <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
             </div>
-          )}
 
-          {/* No products fallback */}
-          {filteredProducts.length === 0 && (
-            <div className="text-center py-12">
-              <Package className="h-12 w-12 mx-auto text-gray-400" />
-              <h3 className="mt-2 text-lg font-medium text-gray-900">No products found</h3>
-              <p className="mt-1 text-gray-500">Try adjusting your search or filter to find what you're looking for.</p>
+            {/* Right Side - Content */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="space-y-4"
+              >
+                <h4 className="text-2xl md:text-3xl text-gray-900">
+                  Sleeve Cylinder Pattern – Two Wheeler Block                </h4>
+                <p className="text-gray-600">
+                  Designed for creating precise sleeve cavities in two-wheeler engine blocks, ensuring accurate alignment, uniform thickness, and reliable engine performance.                </p>
+              </motion.div>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
+      {/* Sleeve Cylinder Pattern Section */}
+      <section className="pt-8 pb-12 px-4 bg-white">
+        <div className="max-w-7xl mx-auto -mt-6">
+          <div className="flex flex-col md:flex-row gap-2 md:gap-4 items-center">
+            {/* Left Side - Content */}
+            <div className="w-full md:w-1/2 px-2 md:px-4">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="space-y-4"
+              >
+                <h4 className="text-2xl md:text-3xl  text-gray-900">
+                  Sleeve Cylinder Pattern – Two Wheeler Block
+                </h4>
+                <p className="text-gray-600">
+                  This pattern is used to form accurate sleeve cavities in two-wheeler cylinder blocks. It helps maintain precise alignment, consistent wall thickness, and smooth internal surfaces, contributing to better engine durability and performance.
+                </p>
+              </motion.div>
+            </div>
 
+            {/* Right Side - Image */}
+            <div className="w-full md:w-1/2 px-2 md:px-4">
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="flex justify-center"
+              >
+                <img
+                  src="/images/Shell Mould 2 Wheeler Cylinder Block2..png"
+                  alt="Sleeve Cylinder Pattern - Two Wheeler Block"
+                  className="w-full max-w-lg object-contain"
+                />
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GDC Dies Section */}
+      <section className="py-12 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center">
+            {/* Left Side - Image */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="relative"
+              >
+                <img
+                  src="/images/GDC Dies.png"
+                  alt="GDC Dies"
+                  className="w-full max-w-xl mx-auto object-contain"
+                />
+              </motion.div>
+            </div>
+
+            {/* Right Side - Content */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="space-y-6"
+              >
+                <h4 className="text-2xl md:text-3xl  text-gray-900">
+                  GDC Dies
+                </h4>
+                <div className="space-y-4 text-gray-600">
+                  <p>
+                    <span className="font-semibold">Water Inlet GDC Die:</span> Enables precise casting of water inlet components with accurate flow paths.
+                  </p>
+                  <p>
+                    <span className="font-semibold">Water Outlet GDC Die:</span> Supports consistent and dimensionally stable water outlet castings.
+                  </p>
+                  <p>
+                    <span className="font-semibold">3 Cyl Rocker Cover GDC Die:</span> Ensures accurate formation of multi-cylinder rocker covers.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Shell Core Box Section */}
+      <section className="py-12 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row-reverse gap-4 md:gap-8 items-center">
+            {/* Right Side - Image */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="relative"
+              >
+                <img
+                  src="/images/ShellCOre-Box24.png"
+                  alt="Shell Core Box 24x36 HPA"
+                  className="w-full max-w-xl mx-auto object-contain"
+                />
+              </motion.div>
+            </div>
+
+            {/* Left Side - Content */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="space-y-6"
+              >
+                <h4 className="text-2xl md:text-3xl  text-gray-900">
+                  Hand Mould Dies
+                </h4>
+                <div className="space-y-4 text-gray-600">
+                  <p>
+                    Hand mould dies are designed for manual moulding operations, offering flexibility in design and control during casting. 
+                  </p>
+                  <h4 className="text-xl font-semibold text-gray-900 mt-6">
+                    Shell Core Box – 24 × 36 HPA (Shooted)
+                  </h4>
+                  <p>
+                    This shell core box is engineered for high-pressure air (HPA) core shooting, ensuring uniform core density, accurate geometry, and repeatable results. The 24 × 36 size supports stable core production for complex cast components.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Green-sand Patterns Section */}
+      <section className="py-12 px-4 bg-white ">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center">
+            {/* Left Side - Image */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="relative"
+              >
+                <img
+                  src="/images/Green-sand Patterns..png"
+                  alt="Green-sand Patterns"
+                  className="w-full max-w-xl mx-auto object-contain"
+                />
+              </motion.div>
+            </div>
+
+            {/* Right Side - Content */}
+            <div className="w-full md:w-1/2">
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="space-y-8"
+              >
+                <h3 className="text-2xl md:text-3xl text-gray-900">
+                  Green-sand Patterns
+                </h3>
+                
+                <div className="space-y-6 text-gray-600">
+                  <div>
+                    <h4 className="text-xl text-gray-900">Shell Core Box – 24 × 36 HPA (Shooted)</h4>
+                    <p className="mt-2">
+                      Designed for high-pressure air core shooting, this core box delivers uniform sand compaction, accurate core geometry, and consistent repeatability for complex cast components.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xl text-gray-900">Shell Core Box – 24 × 24 HPA (Shooted)</h4>
+                    <p className="mt-2">
+                      A compact HPA shell core box engineered for precise core formation, ensuring dimensional stability, smooth surfaces, and reliable production in medium-scale applications.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xl text-gray-900">Stack Mould Shell Core Box</h4>
+                    <p className="mt-2">
+                      This stack mould shell core box enables multiple core production in a single setup, improving productivity while maintaining accuracy, uniformity, and consistent core quality.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Services Section */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-20 px-4 bg-gradient-to-b from-white to-blue-50">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
-            <p className="mt-2 text-gray-600 max-w-3xl mx-auto">
-              Comprehensive manufacturing solutions tailored to your needs
+            <div className="w-24 h-1 bg-red-600 mx-auto mb-6"></div>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Comprehensive manufacturing solutions tailored to your specific requirements with precision and expertise
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
             {services.map((service, index) => (
-              <ServiceCard
+              <motion.div
                 key={service.id}
-                service={service}
-                index={index}
-                isActive={activeService === service.id}
-                onClick={() => setActiveService(activeService === service.id ? null : service.id)}
-              />
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="group relative bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
+              >
+                {/* Decorative element */}
+                <div className="absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 bg-red-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                {/* Icon Container */}
+                <div className="w-full flex justify-center mb-6">
+                  <div className="text-4xl text-gray-800">
+                    {React.cloneElement(service.icon, { style: { fontSize: '32px' } })}
+                  </div>
+                </div>
+                
+                {/* Content */}
+                <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-red-600 transition-colors duration-300">
+                  {service.title}
+                </h3>
+                <p className="text-gray-600 mb-4">
+                  {service.description}
+                </p>
+                
+                {/* Features List */}
+                <ul className="space-y-2 mt-4">
+                  {service.features.map((feature, i) => (
+                    <li key={i} className="flex items-start">
+                      <svg className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span className="text-gray-600">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                
+                {/* Hover effect line */}
+                <div className="absolute bottom-0 left-0 w-0 h-1 bg-red-600 transition-all duration-300 group-hover:w-full"></div>
+              </motion.div>
             ))}
           </div>
+
+ 
         </div>
       </section>
 
 
       {/* Process Section */}
-      <section className="py-8 pb-20 px-4 relative">
-        {/* Background Image with Overlay */}
+      <section className="py-8 pb-20 px-4 relative">-        {/* Background Image with Overlay */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <img 
-            src="/images/process.jpg" 
-            alt="Process Background" 
+          <img
+            src="/images/process.jpg"
+            alt="Process Background"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
@@ -587,7 +833,7 @@ const ServiceCard = ({ service, index, isActive, onClick }: {
             <ul className="space-y-2 pt-2 border-t border-gray-100">
               {service.features.map((feature: string, i: number) => (
                 <li key={i} className="flex items-start">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
+                  <CheckOutlined className="text-green-500 mr-2 mt-0.5" style={{ fontSize: '16px' }} />
                   <span className="text-gray-700">{feature}</span>
                 </li>
               ))}

@@ -15,7 +15,7 @@ const CertificationsPage = () => {
       <div
         className="relative h-64 md:h-80 w-full bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url(/images/certificationbackground.jpg)',
+          backgroundImage: 'url(/images/certificationbackground1.jpg)',
           position: 'relative',
           overflow: 'hidden'
         }}

@@ -32,14 +32,10 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value }) => {
 // Carousel images
 const carouselImages = [
    {
-    src: '/images/corosol4.png',
-    title: 'We offer a wide range of foundry solutions.',
-    description: 'Precise understands and meets customer needs with precise.',
-    features: [
-      'Collaborative project development',
-      'Customized solutions for unique requirements',
-      'End-to-end project support'
-    ],
+    src: '/images/CMMMACHINE.png',
+    title: 'Where Precise Becomes Proof',
+    description: 'Micron-level accuracy that validates every dimension.\nDesigned to ensure perfection before products move forward.',
+    features: [],
     link: '/customer-approach',
     pageTitle: 'Our Customer-Centric Approach',
     pageContent: {
@@ -55,14 +51,10 @@ const carouselImages = [
     }
   },
   {
-    src: '/images/corosol1.png',
-    title: 'A proud team of experienced engineers with an innovative approach.',
-    description: 'A proud team of experienced engineers with an innovative approach.',
-    features: [
-      'Qualified team of engineers and professionals',
-      'Ready to take on new industry challenges',
-      'Dedicated to excellence in every project'
-    ],
+    src: '/images/CNCMACHINE.png',
+    title: 'Engineering That Shapes Ideas into Reality',
+    description: 'Automated intelligence meets mechanical excellence, delivering consistent results with unmatched accuracy.',
+    features: [],
     link: '/engineering-team',
     pageTitle: 'Experienced Engineering Team',
     pageContent: {
@@ -79,14 +71,10 @@ const carouselImages = [
   },
   
   {
-    src: '/images/corosol3.png',
-    title: 'Your partner in manufacturing of foundry tooling, dies and fixtures.',
-    description: 'Allied expertise in design, simulation and reverse engineering.',
-    features: [
-      'Established capabilities in technically critical projects',
-      'Simulation of castings and design optimization',
-      'Guaranteed reliable results'
-    ],
+    src: '/images/EDMMACHINE.png',
+    title: 'Mastering the Art of Complex Geometry',
+    description: 'When conventional machining reaches its limits, precision sparks take control to create intricate details flawlessly.',
+    features: [],
     link: '/advanced-engineering',
     pageTitle: 'Advanced Engineering Services',
     pageContent: {
@@ -103,14 +91,10 @@ const carouselImages = [
   },
  
   {
-    src: '/images/corosol2.png',
-    title: 'Foundry Solutions',
-    description: 'We offer a wide range of foundry solutions.',
-    features: [
-      'Over 2 decades of experience in the field',
-      'High reputation in foundry tooling solutions',
-      'Proven track record of success'
-    ],
+    src: '/images/LASERCUTTING.png',
+    title: 'Clean Cuts. Sharp Details. Perfect Finish.',
+    description: 'High-powered laser technology that transforms raw material into finely detailed components with speed and finesse.',
+    features: [],
     link: '/foundry-solutions',
     pageTitle: 'Foundry Solutions',
     pageContent: {
@@ -267,8 +251,7 @@ const HomePage = () => {
                       <img
                         src={carouselImages[currentImageIndex].src}
                         alt={carouselImages[currentImageIndex].title}
-                        className="w-full h-full object-contain border border-black/20 rounded-lg shadow-xl"
-                        style={{ maxWidth: '100%', maxHeight: '100%' }}
+                        className="w-[140%] h-auto object-contain border border-black/20 rounded-lg shadow-xl"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement;
                           target.src = '/images/fallback.jpg';
@@ -400,23 +383,21 @@ const HomePage = () => {
 
       {/* Competency Section with Background Image */}
       <section className="py-20 relative overflow-hidden">
-        {/* Background Image with Lighter Overlay */}
-        <div
-          className="absolute inset-0 z-0 overflow-hidden"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center scale-100 transform-gpu"
+        {/* Background Image with Side Shadows */}
+        <div className="absolute inset-0 z-0">
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: "url('/images/gallaryback2.jpg')",
+              backgroundImage: "url('/images/gallaryback3.jpg')",
               backgroundSize: 'cover',
               backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat',
-              filter: 'blur(2px)'
+              backgroundRepeat: 'no-repeat'
             }}
           ></div>
-          <div className="absolute inset-0 bg-black/50">
-            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/80"></div>
-          </div>
+          {/* Left Shadow */}
+          <div className="absolute left-0 top-0 bottom-0 w-1/3 bg-gradient-to-r from-[#3a2519] to-transparent"></div>
+          {/* Right Shadow */}
+          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#3a2519] to-transparent"></div>
         </div>
 
         {/* Content */}
@@ -434,9 +415,9 @@ const HomePage = () => {
               <div className="relative z-20">
                 <div className="absolute -left-8 -top-4 w-16 h-1 bg-red-600"></div>
                 <h3 className="text-3xl font-bold leading-tight">
-                  <span className="text-gray-900">WHAT MAKES</span><br />
+                  <span className="text-gray-200">WHAT MAKES</span><br />
                   <span className="text-red-600">US</span><br />
-                  <span className="text-gray-900">COMPETENT?</span>
+                  <span className="text-gray-200">COMPETENT?</span>
                 </h3>
               </div>
 
@@ -527,49 +508,71 @@ const HomePage = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3, 4, 5, 6].map((item) => (
+            {[
+              {
+                src: '/images/CNC-MILLING-Machine.png',
+                title: 'CNC Milling Machine',
+                description: 'High-Precise 5-axis CNC milling with advanced automation'
+              },
+              {
+                src: '/images/LATHE-MACHINE.png',
+                title: 'Precise Lathe',
+                description: 'Computer-controlled lathe for complex turning operations'
+              },
+              {
+                src: '/images/GRINDING-MACHINE.png',
+                title: 'Grinding Equipment',
+                description: 'Surface and cylindrical grinding for perfect finishes'
+              },
+              {
+                src: '/images/EDMMACHINE.png',
+                title: 'EDM Machine',
+                description: 'Electrical discharge machining for intricate shapes'
+              },
+              {
+                src: '/images/CMMMACHINE.png',
+                title: 'CMM Machine',
+                description: 'Coordinate measuring machine for quality assurance'
+              },
+              {
+                src: '/images/LASERCUTTING.png',
+                title: 'Laser Cutting Machine',
+                description: 'Laser cutting for precise and clean cuts'
+              }
+            ].map((machine, index) => (
               <motion.div
-                key={item}
+                key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: item * 0.1 }}
-                className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 bg-white"
+                transition={{ duration: 0.5, delay: (index + 1) * 0.1 }}
+                className="group relative overflow-hidden rounded-lg transition-all duration-300 bg-white"
+                style={{
+                  border: '1px solid #d1d5db',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.05)'
+                }}
+                whileHover={{
+                  borderColor: '#9ca3af',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
+                }}
               >
-                <div className="aspect-w-16 aspect-h-9 overflow-hidden">
-                  <img
-                    src={`/images/facility${item}.jpg`}
-                    alt={`Machinery ${item}`}
-                    className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div className="aspect-w-16 aspect-h-9 overflow-hidden p-3">
+                  <div className="w-full h-64 flex items-center justify-center bg-white">
+                    <img
+                      src={machine.src}
+                      alt={machine.title}
+                      className="max-w-[90%] max-h-[90%] object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    {[
-                      'CNC Milling Machine',
-                      'Precise Lathe',
-                      'Grinding Equipment',
-                      'EDM Machine',
-                      'CMM Machine',
-                      'Laser Cutting Machine'
-                    ][item - 1]}
+                    {machine.title}
                   </h3>
                   <p className="text-gray-600">
-                    {[
-                      'High-Precise 5-axis CNC milling with advanced automation',
-                      'Computer-controlled lathe for complex turning operations',
-                      'Surface and cylindrical grinding for perfect finishes',
-                      'Electrical discharge machining for intricate shapes',
-                      'Coordinate measuring machine for quality assurance',
-                      'Laser cutting for precise and clean cuts'
-                    ][item - 1]}
+                    {machine.description}
                   </p>
                 </div>
-                {/* <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                  <button className="text-white font-medium flex items-center group-hover:translate-y-0 translate-y-2 transition-transform duration-300">
-                    View Details <ArrowRight className="ml-2 w-4 h-4" />
-                  </button>
-                </div> */}
               </motion.div>
             ))}
           </div>
