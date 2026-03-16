@@ -289,27 +289,32 @@ const GalleryPage = () => {
             className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
             onClick={() => setSelectedImage(null)}
           >
-            <div className="relative max-w-6xl w-full max-h-[90vh]">
+            <div className="relative w-full max-w-md mx-4">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedImage(null);
                 }}
-                className="absolute -top-10 right-0 text-white hover:text-gray-300 transition-colors"
+                className="absolute -top-10 right-0 z-10"
+                aria-label="Close"
               >
-                <X size={24} />
+                <div className="bg-red-600 hover:bg-red-700 rounded-full p-1.5">
+                  <X size={20} className="text-white" />
+                </div>
               </button>
-              <div className="bg-white rounded-lg overflow-hidden">
-                <img
-                  src={galleryImages.find(img => img.id === selectedImage)?.src}
-                  alt=""
-                  className="w-full h-auto max-h-[70vh] object-contain"
-                />
-                <div className="p-4 bg-white">
-                  <h3 className="text-xl font-semibold">
+              <div className="bg-white rounded-lg overflow-hidden shadow-2xl">
+                <div className="relative pt-[75%] bg-gray-100">
+                  <img
+                    src={galleryImages.find(img => img.id === selectedImage)?.src}
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-contain p-3"
+                  />
+                </div>
+                <div className="p-4 bg-white border-t border-gray-100">
+                  <h3 className="text-lg font-semibold text-gray-900 line-clamp-2">
                     {galleryImages.find(img => img.id === selectedImage)?.title}
                   </h3>
-                  <p className="text-gray-600 mt-2">
+                  <p className="text-sm text-gray-600 mt-1 line-clamp-2">
                     {galleryImages.find(img => img.id === selectedImage)?.description}
                   </p>
                 </div>

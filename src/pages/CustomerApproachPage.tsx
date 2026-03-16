@@ -292,23 +292,17 @@ const CustomerApproachPage = () => {
 
 
       {/* Workflow Section */}
-      <section className="py-12 ">
+      <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h4 className="text-2xl md:text-4xl font-bold text-gray-900 mb-8">
+          <div className="text-center mb-8">
+            <h4 className="text-2xl md:text-4xl font-bold text-gray-900">
               WORKFLOW
             </h4>
-            <div className="max-w-3xl mx-auto">
-              <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                At Precise, we can help you in all facets of development and manufacturing of dies and related equipment. 
-              </p>
-              <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                Take a look at our Workflow and contact us for assistance in any of the represented areas. 
-              </p>
-              <p className="text-gray-700 text-lg leading-relaxed">
-                We assure you of providing a complete solution to your challenges.
-              </p>
-            </div>
+          </div>
+          <div className="w-full text-gray-700 leading-relaxed">
+            <p className="mb-6 text-lg">
+              At Precise, we can help you in all facets of development and manufacturing of dies and related equipment. Take a look at our Workflow and contact us for assistance in any of the represented areas. We assure you of providing a complete solution to your challenges.
+            </p>
           </div>
 
           {/* Workflow Steps - Single Row Layout */}

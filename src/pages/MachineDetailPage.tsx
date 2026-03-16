@@ -391,7 +391,7 @@ const MachineDetailPage = () => {
         {/* Main Content - Centered */}
         <div className="relative z-10 h-full flex items-center justify-center">
           <div className="text-center px-4 sm:px-6 lg:px-8">
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -457,7 +457,7 @@ const MachineDetailPage = () => {
                   Core Center Core Box with Hydraulic Arrangement is designed to deliver accurate and consistent core production for shell molding applications. Built with a robust hydraulic clamping system, it ensures precise alignment, uniform pressure, and reliable performance.
                 </p>
               </div>
-              
+
               <div className="pt-8">
                 <img
                   src="/images/corosol1.1.png"
@@ -465,7 +465,7 @@ const MachineDetailPage = () => {
                   className="w-full h-72 object-cover rounded-lg"
                 />
                 <p className="text-center text-gray-600 mt-6 text-lg">Gravity die casting for oil sump (GDC)</p>
-                
+
                 <div className="relative my-16">
                   <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-gray-200"></div>
@@ -476,7 +476,7 @@ const MachineDetailPage = () => {
                     </span>
                   </div>
                 </div>
-                
+
                 <div className="pl-0">
                   <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">High Pressure Die Casting (HPDC)</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -493,50 +493,43 @@ const MachineDetailPage = () => {
       <div className="h-12 bg-white"></div>
 
       {/* Workflow Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h4 className="text-2xl md:text-4xl font-bold text-gray-900 mb-8">
+          <div className="text-center mb-8">
+            <h4 className="text-2xl md:text-4xl font-bold text-gray-900">
               WORKFLOW
             </h4>
-            <div className="max-w-3xl mx-auto">
-              <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                At Precise, we can help you in all facets of development and manufacturing of dies and related equipment. 
-              </p>
-              <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                Take a look at our Workflow and contact us for assistance in any of the represented areas. 
-              </p>
-              <p className="text-gray-700 text-lg leading-relaxed">
-                We assure you of providing a complete solution to your challenges.
-              </p>
-            </div>
+          </div>
+          <div className="w-full text-gray-700 leading-relaxed">
+            <p className="mb-6 text-lg">
+              At Precise, we can help you in all facets of development and manufacturing of dies and related equipment. Take a look at our Workflow and contact us for assistance in any of the represented areas. We assure you of providing a complete solution to your challenges.
+            </p>
           </div>
 
-          {/* Workflow Steps - Single Line Layout */}
-          <div className="flex flex-col items-center">
-            {/* Icons in one line */}
-            <div className="flex flex-wrap justify-center gap-8 lg:gap-12 mb-8">
+          {/* Workflow Steps - Single Row Layout */}
+          <div className="w-full overflow-x-auto py-4">
+            <div className="flex justify-between items-start min-w-max w-full px-4">
               {workflowSteps.map((step, index) => (
-                <div key={index} className="flex flex-col items-center">
+                <div key={index} className="flex flex-col items-center px-2 flex-shrink-0 w-1/6">
                   {/* Icon with number */}
-                  <div className="relative w-24 h-24 mb-4">
+                  <div className="relative w-20 h-20 mb-3">
                     {/* Outer circle */}
                     <div className="absolute inset-0 bg-gray-100 rounded-full"></div>
                     {/* Inner circle with icon */}
-                    <div className="absolute inset-4 bg-white rounded-full flex items-center justify-center">
+                    <div className="absolute inset-3 bg-white rounded-full flex items-center justify-center">
                       <div className="text-gray-900">
                         {step.icon}
                       </div>
                     </div>
                     {/* Number circle */}
-                    <div className="absolute -top-2 -right-2 w-5 h-5 bg-gray-900 text-white rounded-full flex items-center justify-center text-sm font-medium">
+                    <div className="absolute -top-1 -right-1 w-5 h-5 bg-gray-900 text-white rounded-full flex items-center justify-center text-xs font-medium">
                       {step.number}
                     </div>
                   </div>
-                  
-                  {/* Title - Not bold */}
-                  <div className="w-40 text-center">
-                    <p className="text-gray-900 text-base font-normal">
+
+                  {/* Title */}
+                  <div className="w-full text-center">
+                    <p className="text-gray-900 text-sm font-normal leading-tight">
                       {step.title}
                     </p>
                   </div>

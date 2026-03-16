@@ -43,12 +43,12 @@ const AboutPage = () => {
   ]
 
   const benefits = [
-    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: '- Lowest Tool Manufacturing Cost' },
-    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: '- High Quality Finish' },
-    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: '- Dimensional Accuracy' },
-    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: '- Yield Improvement through Simulation' },
-    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: '- Long Functional Tool Life' },
-    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: '- Genuine & Nominal Pricing' }
+    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: 'Lowest Tool Manufacturing Cost' },
+    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: 'High Quality Finish' },
+    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: 'Dimensional Accuracy' },
+    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: 'Yield Improvement through Simulation' },
+    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: 'Long Functional Tool Life' },
+    { icon: <FcApproval style={{ fontSize: '24px' }} />, text: 'Genuine & Nominal Pricing' }
   ]
 
   return (
@@ -238,11 +238,12 @@ const AboutPage = () => {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.5, delay: index * 0.1 }}
+                          className="flex items-start space-x-3"
                         >
-                          <span className="flex items-center justify-center w-8 h-8">
+                          <span className="flex-shrink-0 mt-1">
                             {benefit.icon}
                           </span>
-                          <span className="font-medium text-gray-100">{benefit.text}</span>
+                          <span className="font-medium text-gray-100 leading-tight">{benefit.text.replace(' - ', '')}</span>
                         </motion.div>
                       ))}
                     </div>
@@ -307,7 +308,7 @@ const AboutPage = () => {
                   Quality
                 </motion.h3>
                 <motion.p 
-                  className="text-gray-300 text-lg"
+                  className="text-gray-100 text-lg"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -340,7 +341,7 @@ const AboutPage = () => {
                   Innovation
                 </motion.h3>
                 <motion.p 
-                  className="text-gray-300 text-lg"
+                  className="text-gray-100 text-lg"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -373,7 +374,7 @@ const AboutPage = () => {
                   Growth
                 </motion.h3>
                 <motion.p 
-                  className="text-gray-300 text-lg"
+                  className="text-gray-100 text-lg"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -386,7 +387,7 @@ const AboutPage = () => {
 
             {/* Description Text */}
             <motion.p 
-              className="max-w-4xl mx-auto text-lg font-medium text-gray-300 leading-relaxed"
+              className="max-w-4xl mx-auto text-lg font-medium text-gray-100 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -536,4 +537,10 @@ const GlobalStyles: React.FC<GlobalStylesProps> = () => {
   return <style>{globalStyles}</style>;
 };
 
-export default AboutPage;
+
+// Main AboutPage component wrapper
+const AboutPageWithSections = () => {
+  return <AboutPage />;
+};
+
+export default AboutPageWithSections;
